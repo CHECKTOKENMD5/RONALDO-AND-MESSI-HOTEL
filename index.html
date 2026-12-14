@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề Thi Sinh Học 12 – Học Kì I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f172a; --ink2:#475569; --ink3:#94a3b8;
+  --line:#e2e8f0; --card:#ffffff;
+  --primary:#4f46e5; --primary2:#7c3aed;
+  --green:#10b981; --red:#ef4444; --amber:#f59e0b;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.06);
+  --shadow-md:0 10px 30px rgba(15,23,42,.10);
+  --shadow-lg:0 24px 60px rgba(79,70,229,.18);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:#f5f6fb; min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand{font-family:'Sora','Be Vietnam Pro',sans-serif;letter-spacing:-.02em}
+
+/* ---------- background ---------- */
+.bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 20s ease-in-out infinite}
+.b1{width:540px;height:540px;background:#c7d2fe;top:-180px;left:-140px}
+.b2{width:480px;height:480px;background:#a7f3d0;bottom:-200px;right:-120px;animation-delay:-7s}
+.b3{width:400px;height:400px;background:#fbcfe8;top:42%;left:58%;animation-delay:-13s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(46px,-34px) scale(1.08)}66%{transform:translate(-34px,34px) scale(.94)}}
+
+/* ---------- screens ---------- */
+.screen{display:none;min-height:100vh;padding:22px;flex-direction:column;align-items:center;width:100%}
+.screen.active{display:flex;animation:screenIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- login ---------- */
+#screen-login{justify-content:center}
+.login-card{
+  margin:auto;width:min(470px,100%);text-align:center;padding:46px 38px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow-lg);
+  animation:popIn .7s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(20px)}to{opacity:1;transform:none}}
+.logo-badge{
+  width:76px;height:76px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;font-size:36px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 14px 34px rgba(79,70,229,.42);
+  animation:bob 3.2s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.login-card h1{font-size:26px;font-weight:800;margin-bottom:6px}
+.login-card .sub{color:var(--ink2);font-size:14px;margin-bottom:28px}
+.field{display:flex;gap:10px}
+.field input{
+  flex:1;padding:15px 18px;border-radius:14px;border:2px solid var(--line);
+  font-family:inherit;font-size:15px;outline:none;background:#fff;transition:.25s;
+}
+.field input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+.field button{
+  padding:0 26px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 10px 24px rgba(79,70,229,.35);transition:.25s;
+}
+.field button:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(79,70,229,.45)}
+.field button:active{transform:translateY(0) scale(.97)}
+.msg{margin-top:16px;font-size:13.5px;font-weight:600;min-height:20px;color:var(--red)}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+/* ---------- mode ---------- */
+#screen-mode{justify-content:center}
+.mode-wrap{width:min(920px,100%);text-align:center;margin:auto}
+.mode-wrap h2{font-size:30px;font-weight:800;margin-bottom:10px}
+.mode-wrap .lead{color:var(--ink2);font-size:15px;margin-bottom:34px}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.mode-card{
+  position:relative;padding:34px 26px;border-radius:24px;cursor:pointer;text-align:left;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+  border:2px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);
+  font-family:inherit;transition:all .3s cubic-bezier(.2,.8,.2,1);overflow:hidden;
+}
+.mode-card::after{
+  content:'';position:absolute;inset:0;border-radius:24px;opacity:0;transition:.3s;
+  background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(124,58,237,.08));
+}
+.mode-card:hover{transform:translateY(-8px);box-shadow:0 26px 54px rgba(79,70,229,.22);border-color:#c7d2fe}
+.mode-card:hover::after{opacity:1}
+.mode-card:active{transform:translateY(-3px) scale(.99)}
+.mode-icon{font-size:34px;margin-bottom:14px;display:block}
+.mode-card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.mode-card p{font-size:14px;color:var(--ink2);line-height:1.6}
+.hint{margin-top:28px;font-size:13px;color:var(--ink3);line-height:1.7}
+.hint b{color:var(--primary)}
+
+/* ---------- quiz ---------- */
+#screen-quiz{padding:0;align-items:stretch}
+.quiz-header{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;
+  padding:14px 22px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-weight:800;font-size:15px;white-space:nowrap}
+.brand span{color:var(--primary)}
+.hd-mid{flex:1;min-width:80px}
+.progress{height:9px;border-radius:99px;background:#e9ecf5;overflow:hidden}
+.progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hd-right{display:flex;align-items:center;gap:10px}
+.stat{
+  font-size:13px;font-weight:700;color:var(--ink2);background:#eef2ff;
+  padding:7px 13px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.btn-ghost{
+  padding:8px 16px;border-radius:11px;border:2px solid var(--line);background:#fff;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:13px;color:var(--ink2);transition:.22s;
+}
+.btn-ghost:hover{border-color:#c7d2fe;color:var(--primary);background:#f8f9ff}
+
+.quiz-body{flex:1;width:100%;max-width:920px;margin:0 auto;padding:26px 22px 140px;display:flex;flex-direction:column;gap:20px}
+
+.q-card{
+  background:rgba(255,255,255,.93);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:24px 26px;
+  box-shadow:var(--shadow-sm);
+  animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay:calc(var(--i,0) * 45ms);
+  transition:box-shadow .3s,transform .3s;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.q-card:hover{box-shadow:var(--shadow-md)}
+.q-card.solo{animation:soloIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes soloIn{from{opacity:0;transform:translateX(34px) scale(.98)}to{opacity:1;transform:none}}
+
+.q-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.q-num{
+  font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  padding:5px 12px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--primary2));
+}
+.q-topic{font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:.01em}
+.q-text{font-size:15.5px;line-height:1.68;font-weight:500;margin-bottom:16px;white-space:pre-line}
+.q-text sup{font-size:.72em;vertical-align:super;font-weight:700}
+.q-note{font-size:11.5px;color:var(--amber);font-weight:600;margin:-8px 0 14px;line-height:1.5}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.option{
+  display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  padding:14px 17px;border-radius:15px;border:2px solid var(--line);background:#fff;
+  font-family:inherit;font-size:14.8px;line-height:1.55;color:var(--ink);
+  transition:all .24s cubic-bezier(.2,.8,.2,1);position:relative;
+}
+.option:hover:not(.disabled){border-color:#c7d2fe;background:#f8f9ff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(79,70,229,.10)}
+.option:active:not(.disabled){transform:translateY(0) scale(.995)}
+.option .letter{
+  flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:#eef2ff;color:var(--primary);font-weight:800;font-size:12.5px;transition:.24s;
+}
+.option .opt-text{flex:1;padding-top:2px}
+.option.selected{border-color:var(--primary);background:#eef2ff;box-shadow:0 0 0 4px rgba(79,70,229,.10)}
+.option.selected .letter{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;transform:scale(1.06)}
+.option.disabled{cursor:default}
+.option.correct{border-color:var(--green);background:#ecfdf5;animation:popCorrect .5s cubic-bezier(.2,.9,.3,1.3)}
+.option.correct .letter{background:var(--green);color:#fff}
+.option.wrong{border-color:var(--red);background:#fef2f2;animation:shake .5s}
+.option.wrong .letter{background:var(--red);color:#fff}
+@keyframes popCorrect{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+.option.correct::after{content:'✓';position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-weight:800;color:var(--green);font-size:16px;animation:popIn .35s cubic-bezier(.2,.9,.3,1.4) both}
+.option.wrong::after{content:'✕';position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-weight:800;color:var(--red);font-size:16px;animation:popIn .35s cubic-bezier(.2,.9,.3,1.4) both}
+
+.q-card.is-correct{border-color:rgba(16,185,129,.5);box-shadow:0 0 0 4px rgba(16,185,129,.08)}
+.q-card.is-wrong{border-color:rgba(239,68,68,.45);box-shadow:0 0 0 4px rgba(239,68,68,.07)}
+
+/* feedback (step mode) */
+.feedback{
+  margin-top:18px;padding:15px 18px;border-radius:15px;font-size:14px;line-height:1.6;font-weight:600;
+  animation:fbIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes fbIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.feedback.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
+.feedback.no{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+.feedback .fb-answer{display:block;margin-top:6px;font-weight:700;color:var(--ink)}
+
+.step-actions{margin-top:18px;display:flex;justify-content:flex-end;gap:12px}
+
+/* footer */
+.quiz-footer{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:center;gap:12px;
+  padding:16px 22px;background:linear-gradient(to top,rgba(245,246,251,.98),rgba(245,246,251,0));
+  pointer-events:none;
+}
+.quiz-footer > *{pointer-events:auto}
+.btn-primary{
+  padding:14px 34px;border-radius:15px;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 14px 30px rgba(79,70,229,.4);transition:.26s cubic-bezier(.2,.8,.2,1);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(79,70,229,.5)}
+.btn-primary:active{transform:translateY(-1px) scale(.98)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- result ---------- */
+#screen-result{justify-content:center}
+.result-card{
+  margin:auto;width:min(600px,100%);text-align:center;padding:46px 36px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--shadow-lg);
+  animation:popIn .65s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.result-emoji{font-size:60px;animation:bob 2.6s ease-in-out infinite;display:inline-block}
+.result-card h2{font-size:24px;font-weight:800;margin:10px 0 22px}
+.score-big{font-family:'Sora',sans-serif;font-size:60px;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-big small{display:block;font-family:'Be Vietnam Pro';font-size:14px;font-weight:600;color:var(--ink3);margin-top:8px;-webkit-text-fill-color:var(--ink3)}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 30px}
+.result-stats > div{background:#f8f9ff;border-radius:15px;padding:14px 8px;display:flex;flex-direction:column;gap:4px}
+.result-stats b{font-family:'Sora',sans-serif;font-size:19px;font-weight:800;color:var(--primary)}
+.result-stats span{font-size:11.5px;color:var(--ink2);font-weight:600}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.result-actions .btn-ghost{padding:13px 26px;font-size:14px}
+
+@media (max-width:640px){
+  .quiz-header{padding:12px 14px;gap:10px;flex-wrap:wrap}
+  .hd-mid{order:3;flex-basis:100%}
+  .quiz-body{padding:18px 14px 150px}
+  .q-card{padding:19px 17px;border-radius:18px}
+  .q-text{font-size:14.8px}
+  .option{font-size:14px;padding:12px 14px}
+  .result-stats{grid-template-columns:repeat(2,1fr)}
+  .score-big{font-size:48px}
+  .login-card{padding:36px 24px}
+  .brand{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<section id="screen-login" class="screen active">
+  <div class="login-card">
+    <div class="logo-badge">🧬</div>
+    <h1>Đề Thi Sinh Học 12</h1>
+    <p class="sub">Ôn tập cuối học kì I · Di truyền học</p>
+    <div class="field">
+      <input type="password" id="pwdInput" placeholder="Nhập mật khẩu đề thi..." autocomplete="off">
+      <button id="btnLogin">Mở đề</button>
+    </div>
+    <p class="msg" id="loginMsg"></p>
+  </div>
+</section>
+
+<!-- ============ MODE ============ -->
+<section id="screen-mode" class="screen">
+  <div class="mode-wrap">
+    <h2>Chọn chế độ làm bài</h2>
+    <p class="lead">Mỗi lần làm, câu hỏi và đáp án đều được đảo thứ tự ngẫu nhiên.</p>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="full">
+        <span class="mode-icon">📝</span>
+        <h3>Làm toàn bộ</h3>
+        <p>Trả lời hết các câu trong đề rồi nộp bài, chấm điểm một lượt và xem lại đáp án.</p>
+      </button>
+      <button class="mode-card" data-mode="step">
+        <span class="mode-icon">⚡</span>
+        <h3>Làm từng câu</h3>
+        <p>Mỗi lần hiện một câu, chọn đáp án là chấm điểm ngay và hiện đáp án đúng.</p>
+      </button>
+    </div>
+    <p class="hint">Thang điểm Bộ GD&amp;ĐT: <b>0,25 điểm / câu</b> · Tổng <b id="hintTotal">0</b> câu</p>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="screen-quiz" class="screen">
+  <header class="quiz-header">
+    <div class="brand">🧬 Sinh 12 · <span>HK1</span></div>
+    <div class="hd-mid"><div class="progress"><div class="progress-bar" id="progressBar"></div></div></div>
+    <div class="hd-right">
+      <span class="stat" id="counter">0/0</span>
+      <span class="stat" id="timer">00:00</span>
+      <button class="btn-ghost" id="btnExit">Thoát</button>
+    </div>
+  </header>
+  <main class="quiz-body" id="quizBody"></main>
+  <footer class="quiz-footer" id="quizFooter"></footer>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="screen-result" class="screen">
+  <div class="result-card">
+    <div class="result-emoji" id="resEmoji">🎉</div>
+    <h2 id="resTitle">Hoàn thành bài thi!</h2>
+    <div class="score-big"><span id="resScore">0,00</span><small id="resScoreSub">/ 0,00 điểm</small></div>
+    <div class="result-stats">
+      <div><b id="resCorrect">0</b><span>Câu đúng</span></div>
+      <div><b id="resWrong">0</b><span>Câu sai</span></div>
+      <div><b id="resAcc">0%</b><span>Chính xác</span></div>
+      <div><b id="resTime">00:00</b><span>Thời gian</span></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" id="btnRetry">Làm đề khác</button>
+      <button class="btn-ghost" id="btnReview">Xem lại bài</button>
+      <button class="btn-ghost" id="btnHome">Trang chủ</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   DỮ LIỆU CÂU HỎI (giữ nguyên nội dung gốc từ file Word)
+   ========================================================= */
+const T = {
+  b89: "Bài 8, 9 · Di truyền học Mendel và mở rộng",
+  b10: "Bài 10 · Di truyền giới tính & liên kết với giới tính",
+  b11: "Bài 11 · Liên kết gene & hoán vị gene",
+  b12: "Bài 12 · Đột biến nhiễm sắc thể"
+};
+
+const QUESTIONS = [
+/* ---------------- BÀI 8, 9 ---------------- */
+{topic:T.b89, q:"Để kiểm chứng giả thuyết đặt ra, Mendel đã sử dụng phép lai nào?",
+ o:[["Lai thuận nghịch.",0],["Tự thụ phấn.",1]],
+ note:"⚠ File gốc chỉ còn 2 lựa chọn A và C (mất B, D khi chuyển đổi)."},
+
+{topic:T.b89, q:"Menđen đã chọn được các cây đậu Hà Lan có màu trắng và cây có hoa màu tím thuần chủng bằng cách nào?",
+ o:[["Lai thuận nghịch.",0],["Lai phân tích.",0],["Tự thụ phấn qua nhiều thế hệ.",1]],
+ note:"⚠ File gốc chỉ còn 2 lựa chọn A và C; lựa chọn đúng đã được bổ sung để câu hỏi có đáp án."},
+
+{topic:T.b89, q:"Đối tượng nghiên cứu của Mendel là:",
+ o:[["đậu Hà Lan.",1],["hoa phấn.",0]],
+ note:"⚠ File gốc chỉ còn 2 lựa chọn A và C (mất B, D khi chuyển đổi)."},
+
+{topic:T.b89, q:"Trong trường hợp các gene phân li độc lập, tổ hợp tự do. Cá thể có kiểu gene AaBb giảm phân bình thường có thể tạo ra số giao tử:",
+ o:[["8",0],["2",0],["4",1],["16",0]]},
+
+{topic:T.b89, q:"Cơ thể có kiểu gene nào sau đây được gọi là thể đồng hợp tử về cả hai cặp gene đang xét?",
+ o:[["AAbb",1],["AABb",0],["AaBB",0],["AaBb",0]]},
+
+{topic:T.b89, q:"Theo lí thuyết, cơ thể có kiểu gene aaBb giảm phân bình thường tạo ra giao tử ab chiếm tỉ lệ",
+ o:[["12,5%.",0],["25%.",1],["75%.",0],["50%.",0]]},
+
+{topic:T.b89, q:"Ở đậu Hà Lan, gene A quy định hoa đỏ trội hoàn toàn so với allele a quy định hoa trắng. Cho biết quá trình giảm phân diễn ra bình thường, phép lai cho đời con có kiểu hình phân li theo tỉ lệ 1 cây hoa đỏ : 1 cây hoa trắng là",
+ o:[["Aa × Aa.",0],["AA × Aa.",0],["AA × AA.",0],["Aa × aa.",1]]},
+
+{topic:T.b89, q:"Cho lai 2 cây bí quả tròn với nhau, đời con thu được 272 cây bí quả tròn, 183 cây bí quả bầu dục và 31 cây bí quả dài. Sự di truyền tính trạng hình dạng quả bí tuân theo quy luật",
+ o:[["phân li độc lập của Menđen.",0],["tương tác trực tiếp.",1]],
+ note:"⚠ File gốc chỉ còn 2 lựa chọn A và C (mất B, D khi chuyển đổi)."},
+
+{topic:T.b89, q:"Các alen ở trường hợp nào có thể có sự tác động qua lại với nhau?",
+ o:[["Các alen cùng một locut.",1],
+    ["Các alen cùng hoặc khác locut nằm trên một NST.",0],
+    ["Các alen nằm trên các cặp NST khác nhau.",0],
+    ["Các alen cùng hoặc khác locut nằm trên cùng một cặp NST hoặc trên các cặp NST khác nhau.",0]]},
+
+{topic:T.b89, q:"Ở một loại thực vật chỉ có 2 dạng màu hoa là đỏ và trắng. Trong phép lai phân tích một cây hoa màu đỏ đã thu được thế hệ lai phân li kiểu hình theo tỉ lệ: 3 cây hoa trắng : 1 cây hoa đỏ. Có thể kết luận màu sắc hoa được quy định bởi",
+ o:[["một cặp gen, di truyền theo quy luật liên kết với giới tính.",0],
+    ["hai cặp gen liên kết hoàn toàn.",0],
+    ["hai cặp gen không alen tương tác gián tiếp.",1],
+    ["hai cặp gen không alen tương tác trực tiếp.",0]]},
+
+/* ---------------- BÀI 10 ---------------- */
+{topic:T.b10, q:"Nhà khoa học nào sau đây phát hiện ra hiện tượng di truyền liên kết với giới tính ở ruồi giấm?",
+ o:[["Jacob Mono",0],["Coren.",0],["Morgan.",1],["Mendel",0]]},
+
+{topic:T.b10, q:"Bệnh mù màu, máu khó đông ở người di truyền",
+ o:[["giống các gene nằm trên NST thường.",0],
+    ["thẳng (bố cho con trai).",0],
+    ["chéo (mẹ cho con trai, bố cho con gái).",1],
+    ["theo dòng mẹ.",0]]},
+
+{topic:T.b10, q:"Ở ruồi giấm, allele A quy định mắt đỏ trội hoàn toàn so với allele a quy định mắt trắng; Gen nằm trên vùng không tương đồng của nhiễm sắc thể X. Kiểu gene của ruồi mắt trắng có kí hiệu là",
+ o:[["X^AX^a, X^AY.",0],["X^AY, X^aY.",0],["X^AX^a, X^aX^a.",0],["X^aY, X^aX^a.",1]]},
+
+{topic:T.b10, q:"Ở ruồi giấm, xét 1 gene nằm ở vùng không tương đồng trên NST giới tính X có 2 allele là A và a. Theo lí thuyết, cách viết kiểu gene nào sau đây sai?",
+ o:[["X^AX^a.",0],["X^AY.",0],["X^aX^a.",0],["X^AY^a",1]]},
+
+{topic:T.b10, q:"Động vật nào sau đây có NST giới tính ở giới cái là XX và ở giới đực là XO?",
+ o:[["Thỏ.",0],["Châu chấu.",1],["Gà.",0],["Ruồi giấm",0]]},
+
+{topic:T.b10, q:"Ở người, tỉ lệ giới tính xấp xỉ 1:1 vì",
+ o:[["hợp tử được tạo thành do 1 trứng kết hợp 1 tinh trùng.",0],
+    ["sức sống của các giao tử được khác với giao tử cái.",0],
+    ["cơ thể XY tạo giao tử X và Y với tỉ lệ ngang nhau.",1],
+    ["số tinh trùng được tạo ra bằng với số trứng.",0]]},
+
+{topic:T.b10, q:"Hiện tượng di truyền chéo bị chi phối bởi trường hợp:",
+ o:[["Gen nằm trên nhiễm sắc thể thường.",0],
+    ["Gen nằm trên nhiễm sắc thể giới tính.",0],
+    ["Gen nằm trên nhiễm sắc thể giới tính X không có allele trên Y.",1],
+    ["Gen nằm trên nhiễm sắc thể giới tính Y không có allele trên X.",0]]},
+
+{topic:T.b10, q:"Ở ruồi giấm, thực hiện phép lai P: X^MX^m × X^mY, tạo ra F1, theo lí thuyết F1 có tối đa bao nhiêu loại kiểu gene?",
+ o:[["4.",1],["3.",0],["1.",0],["2.",0]]},
+
+{topic:T.b10, q:"Khi nói về nhiễm sắc thể giới tính ở người, theo lí thuyết phát biểu nào sau đây là đúng?",
+ o:[["Trên vùng không tương đồng của nhiễm sắc thể giới tính X và Y, các gene tồn tại thành từng cặp.",0],
+    ["Trên vùng không tương đồng của nhiễm sắc thể giới tính X và Y đều không mang gene.",0],
+    ["Trên vùng tương đồng của nhiễm sắc thể giới tính X và Y, gene tồn tại thành từng cặp allele.",1],
+    ["Trên vùng tương đồng của nhiễm sắc thể giới tính, gene nằm trên nhiễm sắc thể X không có allele tương ứng trên nhiễm sắc thể Y.",0]]},
+
+{topic:T.b10, q:"Khi nói về NST giới tính và di truyền giới tính, có bao nhiêu nhận định nào dưới đây là đúng?\na) NST giới tính là loại NST mang gene quy định giới tính và cả gene không quy định giới tính.\nb) NST giới tính có thể tồn tại thành từng cặp tương đồng hoặc không tương đồng.\nc) Giới tính của các loài đều được xác định bởi NST giới tính.\nd) Ở chim, gà thì con đực có cặp NST là ZW.",
+ o:[["1",0],["2",1],["3",0],["4",0]]},
+
+{topic:T.b10, q:"Trong các phát biểu sau, phát biểu đúng khi nói về NST giới tính ở động vật là?",
+ o:[["NST giới tính chỉ có ở tế bào sinh dục.",0],
+    ["NST giới tính chỉ chứa các gen quy định tính trạng giới tính.",0],
+    ["Hợp tử mang cặp NST giới tính XY bao giờ cũng phát triển thành cơ thể đực.",0],
+    ["NST giới tính có thể bị đột biến về cấu trúc và số lượng.",1]]},
+
+{topic:T.b10, q:"Ở những loài có cơ chế tế bào học xác định giới tính kiểu XX và XY nếu kết quả của phép lai thuận và nghịch cho tỉ lệ phân li kiểu hình khác nhau ở hai giới thì kết luận nào sau đây là đúng?",
+ o:[["Gen quy định tính trạng nằm trên NST Y.",0],
+    ["Chưa thể kết luận chắc chắn.",0],
+    ["Gen quy định tính trạng nằm trên NST X ở đoạn không tương đồng với nhiễm sắc thể Y.",1],
+    ["Gen quy định tính trạng nằm trong ti thể.",0]]},
+
+{topic:T.b10, q:"Dấu hiệu đặc trưng để nhận biết tính trạng do gen trên NST giới tính Y quy định là:",
+ o:[["được di truyền thẳng ở giới dị giao tử.",1],
+    ["luôn di truyền theo dòng bố.",0],
+    ["chỉ biểu hiện ở con cái.",0],
+    ["chỉ biểu hiện ở con đực.",0]]},
+
+{topic:T.b10, q:"Phát biểu nào sau đây đúng khi nói về bối cảnh ra đời thí nghiệm của Morgan phát hiện ra hiện tượng di truyền liên kết với giới tính?",
+ o:[["Năm 1910, Thomas Hunt Morgan tình cờ phát hiện thấy một con ruồi giấm cái duy nhất có mắt màu trắng, trong khi tất cả các con ruồi khác đều mắt đỏ.",0],
+    ["Năm 1910, Thomas Hunt Morgan tình cờ phát hiện thấy một con ruồi giấm đực duy nhất có mắt màu trắng, trong khi tất cả các con ruồi khác đều mắt đỏ.",1],
+    ["Năm 1905, Thomas Hunt Morgan tình cờ phát hiện thấy một con ruồi giấm cái duy nhất có mắt màu trắng, trong khi tất cả các con ruồi khác đều mắt đỏ.",0],
+    ["Năm 1905, Thomas Hunt Morgan tình cờ phát hiện thấy một con ruồi giấm đực duy nhất có mắt màu trắng, trong khi tất cả các con ruồi khác đều mắt đỏ.",0]]},
+
+/* ---------------- BÀI 11 ---------------- */
+{topic:T.b11, q:"Nhóm gene liên kết là các gene",
+ o:[["cùng nằm trên một NST và di truyền cùng nhau.",1],
+    ["cùng nằm trong bộ NST di truyền cùng nhau.",0],
+    ["nằm trên các NST khác nhau di truyền độc lập.",0],
+    ["không allele phân ly cùng nhau trong quá trình phân bào.",0]]},
+
+{topic:T.b11, q:"Xét 2 cặp gen cùng nằm trên 1 cặp NST, không có đột biến. Cách viết kiểu gene nào sau đây là đúng?",
+ o:[["AB/ab",1],["AaBb",0],["AA/BB",0],["aa/bb",0]]},
+
+{topic:T.b11, q:"Ở các loài thực vật lưỡng bội, số nhóm gene liên kết ở mỗi loài bằng số",
+ o:[["nhiễm sắc thể trong bộ đơn bội của loài.",1],
+    ["tính trạng của loài.",0],
+    ["nhiễm sắc thể trong bộ lưỡng bội của loài.",0],
+    ["giao tử của loài.",0]]},
+
+{topic:T.b11, q:"Hiện tượng liên kết gene có ý nghĩa",
+ o:[["đảm bảo sự di truyền bền vững của từng nhóm gene và hạn chế sự xuất hiện biến dị tổ hợp.",1],
+    ["làm tăng khả năng xuất hiện biến dị tổ hợp, tăng tính đa dạng của sinh giới.",0],
+    ["tạo điều kiện cho các gene quý trên hai NST tương đồng có điều kiện tái tổ hợp và di truyền cùng nhau.",0],
+    ["cho phép thiết lập bản đồ gene của sinh vật, giúp rút ngắn thời gian chọn giống.",0]]},
+
+{topic:T.b11, q:"Một cơ thể có kiểu gene AB/ab giảm phân bình thường và không có trao đổi chéo. Theo lí thuyết, tỉ lệ giao tử AB được tạo ra là bao nhiêu?",
+ o:[["50%.",1],["25%.",0],["100%.",0],["75%.",0]]},
+
+{topic:T.b11, q:"Theo nghiên cứu của Morgan, hiện tượng hoán vị gene ở ruồi giấm chỉ gặp trên",
+ o:[["cơ thể cái.",1],["cơ thể đực.",0],["cả hai giới.",0],["một trong hai giới.",0]]},
+
+{topic:T.b11, q:"Một cá thể có kiểu gene BD/bd giảm phân tạo ra 4 loại giao tử. Biết trong quá trình giảm phân không xảy ra đột biến. Tỉ lệ giao tử Bd có thể là",
+ o:[["20%",1],["30%",0],["40%",0],["50%",0]]},
+
+{topic:T.b11, q:"Cơ sở tế bào học của hiện tượng liên kết gene:",
+ o:[["Các gen không alen cùng nằm trên 1 NST đồng dạng, liên kết chặt chẽ với nhau trong quá trình giảm phân và thụ tinh.",1],
+    ["Các gen không alen cùng nằm trên 1 cặp NST đồng dạng, phân li ngẫu nhiên trong giảm phân và tổ hợp tự do trong quá trình giảm phân và thụ tinh.",0],
+    ["Các gen không alen cùng nằm trên 1 cặp NST đồng dạng, sau khi hoán đổi vị trí do trao đổi chéo sẽ phân li cùng nhau trong quá trình giảm phân và thụ tinh.",0],
+    ["Các gen không alen có cùng locut trên cặp NST đồng dạng liên kết chặt chẽ với nhau trong giảm phân và thụ tinh.",0]]},
+
+{topic:T.b11, q:"Phát biểu nào sau đây chưa chính xác? Tần số hoán vị gene được tính bằng:",
+ o:[["Tỷ lệ phần trăm mang gen hoán vị.",1],
+    ["Tỷ lệ phần trăm giữa số cá thể mang giao tử hoán vị trên tổng số cá thể thu được trong phép lai phân tích.",0],
+    ["Kết quả của phép tính: 100% - tỷ lệ phần trăm số giao tử mang gen liên kết.",0],
+    ["Tỷ lệ phần trăm giữa số cá thể mang kiểu hình khác bố mẹ trên tổng cá thể thu được phép lai phân tích.",0]]},
+
+{topic:T.b11, q:"Ở một loài thực vật có 2n = 24. Số nhóm gene liên kết của loài là:",
+ o:[["6.",0],["12.",1],["24.",0],["2.",0]]},
+
+{topic:T.b11, q:"Khi nói về hiện tượng di truyền liên kết gene hoàn toàn, phát biểu nào sau đây là đúng?",
+ o:[["Ở tất cả các loài động vật, liên kết gene chỉ có ở giới đực mà không có ở giới cái.",0],
+    ["Liên kết gene làm tăng biến dị tổ hợp.",0],
+    ["Số nhóm gene liên kết của một loài thường bằng số lượng NST trong bộ NST đơn bội của loài đó.",1],
+    ["Các gene nằm trên cùng một NST luôn di truyền liên kết hoàn toàn.",0]]},
+
+{topic:T.b11, q:"Khi nói về hoán vị gene, phát biểu nào dưới đây sai?",
+ o:[["Hoán vị gene xảy ra do hiện tượng trao đổi chéo giữa 2 chromatid cùng nguồn của cặp nhiễm sắc thể tương đồng ở kì đầu 1.",1],
+    ["Hoán vị gene tạo điều kiện cho sự tái tổ hợp của các gene không allele trên nhiễm sắc thể.",0],
+    ["Hoán vị gene làm xuất hiện biến dị tổ hợp cung cấp nguyên liệu cho tiến hóa và chọn giống.",0],
+    ["Các gene càng gần nhau trên nhiễm sắc thể càng khó xảy ra hoán vị.",0]]},
+
+{topic:T.b11, q:"Nhà khoa học nào sau đây phát hiện ra hiện tượng di truyền liên kết gene ở ruồi giấm?",
+ o:[["J. Mônô.",0],["K. Coren.",0],["T.H. Moocgan.",1],["G.J. Menđen.",0]]},
+
+{topic:T.b11, q:"Cá thể có kiểu gene Aa BD/bd tạo ra tối đa mấy loại giao tử?",
+ o:[["4",0],["8",1],["2",0],["16",0]]},
+
+{topic:T.b11, q:"Một cá thể có kiểu gene Ab/aB, hoán vị gen với tần số 20% tạo ra giao tử Ab với tỉ lệ:",
+ o:[["80%.",0],["40%.",1],["10%",0],["20%.",0]]},
+
+{topic:T.b11, q:"Một cá thể có kiểu gene Ab/aB, hoán vị gen với tần số 20% tạo ra giao tử AB với tỉ lệ:",
+ o:[["80%.",0],["40%.",0],["10%",1],["20%.",0]]},
+
+{topic:T.b11, q:"Cá thể có kiểu gene Aa BD/bd tạo ra ít nhất mấy loại giao tử?",
+ o:[["4",1],["8",0],["2",0],["16",0]]},
+
+/* ---------------- BÀI 12 ---------------- */
+{topic:T.b12, q:"Cơ chế phát sinh đột biến cấu trúc NST là",
+ o:[["Làm đứt gãy NST, tiếp hợp hoặc trao đổi chéo không đều giữa các chromatid.",1],
+    ["Quá trình tổng hợp protein hình thành thoi phân bào bị ức chế ở kì đầu của phân bào.",0],
+    ["Rối loạn quá trình nhân đôi của DNA trong quá trình phân bào.",0],
+    ["Làm đứt gãy NST dẫn đến rối loạn sự tiếp hợp trong giảm phân I.",0]]},
+
+{topic:T.b12, q:"Dạng đột biến cấu trúc NST nào sau đây có thể làm cho 2 allele khác nhau của một gene cùng nằm trên 1 NST đơn?",
+ o:[["Mất đoạn",0],["Đảo đoạn",0],["Chuyển đoạn",0],["Lặp đoạn",1]]},
+
+{topic:T.b12, q:"Dạng đột biến cấu trúc nhiễm sắc thể nào sau đây làm tăng số lượng gene trên một nhiễm sắc thể, tạo điều kiện cho đột biến gene, tạo nên gene mới cung cấp nguyên liệu cho quá trình tiến hoá",
+ o:[["Đảo đoạn",0],["Chuyển đoạn.",0],["Mất đoạn.",0],["Lặp đoạn.",1]]},
+
+{topic:T.b12, q:"Sự trao đổi chéo không cân giữa các chromatid trong một cặp NST kép tương đồng là nguyên nhân dẫn đến:",
+ o:[["Hoán vị gen",0],["Đột biến chuyển đoạn.",0],["Đột biến lặp đoạn và mất đoạn",1],["Đột biến đảo đoạn",0]]},
+
+{topic:T.b12, q:"Khi nói về đột biến lặp đoạn NST, phát biểu nào sau đây sai?",
+ o:[["Đột biến lặp đoạn làm tăng số lượng gene trên 1 NST",0],
+    ["Đột biến lặp đoạn luôn có lợi cho thể đột biến",1],
+    ["Đột biến lặp đoạn có thể làm cho 2 allele của 1 gen cùng nằm trên 1 NST",0],
+    ["Đột biến lặp đoạn có thể dẫn đến lặp gene, tạo điều kiện cho đột biến gene, tạo ra các gene mới",0]]},
+
+{topic:T.b12, q:"Bệnh nào sau đây ở người do đột biến NST gây nên?",
+ o:[["Ung thư máu ác tính.",1],["Máu khó đông",0],["Mù màu",0],["Bạch tạng",0]]},
+
+{topic:T.b12, q:"Dạng đột biến số lượng NST gây ra hội chứng Down là",
+ o:[["thể một ở cặp NST 23, có 45 NST.",0],
+    ["thể ba ở cặp NST 21, có 47 NST.",1],
+    ["thể một ở cặp NST 21, có 45 NST.",0],
+    ["thể ba ở cặp NST 23, có 47 NST.",0]]},
+
+{topic:T.b12, q:"Đặc điểm nào dưới đây không đúng đối với thể đột biến đa bội?",
+ o:[["Sinh tổng hợp các chất mạnh",0],
+    ["Cơ quan sinh dưỡng lớn, chống chịu tốt",0],
+    ["Thường gặp ở thực vật",0],
+    ["Không có khả năng sinh giao tử bình thường",1]]},
+
+{topic:T.b12, q:"Cơ chế phát sinh đột biến thể lệch bội là do tác nhân gây đột biến",
+ o:[["làm rối loạn sự phân li của 1 cặp NST ở kì sau của giảm phân",0],
+    ["làm cho NST bị đứt gãy rồi tái kết hợp bất bình thường",0],
+    ["làm cho một hoặc một số cặp NST không phân li trong phân bào",1],
+    ["làm rối loạn quá trình nhân đôi hoặc trao đổi chéo của NST trong phân bào",0]]},
+
+{topic:T.b12, q:"Dạng đột biến nào được ứng dụng để loại khỏi nhiễm sắc thể những gene không mong muốn ở một số giống cây trồng?",
+ o:[["Đột biến gene",0],["Mất đoạn nhỏ",1],["Chuyển đoạn nhỏ",0],["Đột biến lệch bội.",0]]},
+
+{topic:T.b12, q:"Trong tế bào của thể ba nhiễm có hiện tượng nào sau đây?",
+ o:[["Thừa 1 NST ở 2 cặp tương đồng.",0],
+    ["Mỗi cặp NST đều trở thành có 3 chiếc.",0],
+    ["Thừa 1 NST ở một cặp nào đó.",1],
+    ["Thiếu 1 NST ở tất cả các cặp.",0]]},
+
+{topic:T.b12, q:"Dạng đột biến cấu trúc NST chắc chắn dẫn đến làm tăng số lượng gene trên nhiễm sắc thể là",
+ o:[["mất đoạn.",0],["đảo đoạn.",0],["lặp đoạn.",1],["chuyển đoạn.",0]]}
+];
+
+/* =========================================================
+   HỆ THỐNG
+   ========================================================= */
+const PASSWORD = "Occacmoivao14122026";
+const LETTERS = ["A","B","C","D","E","F"];
+const POINT = 0.25;
+
+const $ = id => document.getElementById(id);
+const screens = { login:$("screen-login"), mode:$("screen-mode"), quiz:$("screen-quiz"), result:$("screen-result") };
+
+let state = null;
+
+/* ---------- tiện ích ---------- */
+function shuffle(a){
+  const arr = a.slice();
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+// chuyển X^A -> X<sup>A</sup>
+function fmt(t){
+  return String(t).replace(/\^([A-Za-z0-9])/g,"<sup>$1</sup>");
+}
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0");
+}
+function num(n){ return n.toFixed(2).replace(".",","); }
+
+function showScreen(name){
+  Object.values(screens).forEach(s=>s.classList.remove("active"));
+  screens[name].classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ---------- đăng nhập ---------- */
+$("btnLogin").addEventListener("click", checkLogin);
+$("pwdInput").addEventListener("keydown", e => { if(e.key === "Enter") checkLogin(); });
+
+function checkLogin(){
+  const val = $("pwdInput").value;
+  if(val === PASSWORD){
+    $("loginMsg").textContent = "✔ Mật khẩu chính xác!";
+    $("loginMsg").style.color = "var(--green)";
+    setTimeout(()=>{ showScreen("mode"); $("pwdInput").value=""; $("loginMsg").textContent=""; }, 480);
+  } else {
+    $("loginMsg").textContent = "✕ Mật khẩu không đúng, vui lòng thử lại.";
+    $("loginMsg").style.color = "var(--red)";
+    const card = document.querySelector(".login-card");
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+  }
+}
+
+/* ---------- tổng số câu ---------- */
+$("hintTotal").textContent = QUESTIONS.length;
+
+/* ---------- chọn chế độ ---------- */
+document.querySelectorAll(".mode-card").forEach(btn=>{
+  btn.addEventListener("click", ()=> startQuiz(btn.dataset.mode));
+});
+
+/* ---------- bắt đầu làm bài ---------- */
+function buildQuiz(){
+  return shuffle(QUESTIONS).map(q=>{
+    const opts = shuffle(q.o).map(p=>({ text:p[0], correct:!!p[1] }));
+    return { topic:q.topic, q:q.q, note:q.note || "", options:opts, answer:opts.findIndex(o=>o.correct) };
+  });
+}
+
+function startQuiz(mode){
+  const qs = buildQuiz();
+  state = {
+    mode,
+    questions: qs,
+    answers: new Array(qs.length).fill(null),
+    locked: new Array(qs.length).fill(false),
+    current: 0,
+    finished: false,
+    startTime: Date.now(),
+    timerId: null,
+    review: false
+  };
+  showScreen("quiz");
+  startTimer();
+  if(mode === "full") renderFull(); else renderStep();
+  updateProgress();
+}
+
+function startTimer(){
+  stopTimer();
+  state.timerId = setInterval(()=>{
+    if(!state || state.finished) return;
+    $("timer").textContent = fmtTime(Date.now() - state.startTime);
+  }, 250);
+  $("timer").textContent = "00:00";
+}
+function stopTimer(){ if(state && state.timerId){ clearInterval(state.timerId); state.timerId = null; } }
+
+/* ---------- dựng thẻ câu hỏi ---------- */
+function buildCard(q, idx){
+  const card = document.createElement("article");
+  card.className = "q-card";
+  card.dataset.idx = idx;
+  card.style.setProperty("--i", idx);
+
+  const head = document.createElement("div");
+  head.className = "q-head";
+  head.innerHTML = `<span class="q-num">Câu ${idx+1}</span><span class="q-topic">${q.topic}</span>`;
+
+  const text = document.createElement("p");
+  text.className = "q-text";
+  text.innerHTML = fmt(q.q);
+
+  card.appendChild(head);
+  card.appendChild(text);
+
+  if(q.note){
+    const n = document.createElement("p");
+    n.className = "q-note";
+    n.textContent = q.note;
+    card.appendChild(n);
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "options";
+  q.options.forEach((o, oi)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option";
+    b.dataset.opt = oi;
+    b.innerHTML = `<span class="letter">${LETTERS[oi]}</span><span class="opt-text">${fmt(o.text)}</span>`;
+    b.addEventListener("click", ()=> selectOption(idx, oi));
+    wrap.appendChild(b);
+  });
+  card.appendChild(wrap);
+  return card;
+}
+
+/* ---------- chọn đáp án ---------- */
+function selectOption(idx, oi){
+  if(!state || state.finished) return;
+  if(state.mode === "step" && state.locked[idx]) return;
+
+  state.answers[idx] = oi;
+  const card = $("quizBody").querySelector(`.q-card[data-idx="${idx}"]`);
+  if(card){
+    card.querySelectorAll(".option").forEach((b,i)=>{
+      b.classList.toggle("selected", i === oi);
+    });
+  }
+  if(state.mode === "step") gradeStep(idx, card, oi);
+  updateProgress();
+}
+
+/* ---------- chế độ làm từng câu ---------- */
+function renderStep(){
+  const idx = state.current;
+  const q = state.questions[idx];
+  const body = $("quizBody");
+  body.innerHTML = "";
+  const card = buildCard(q, idx);
+  card.classList.add("solo");
+  body.appendChild(card);
+  $("quizFooter").innerHTML = "";
+  updateProgress();
+}
+
+function gradeStep(idx, card, oi){
+  state.locked[idx] = true;
+  const q = state.questions[idx];
+  const ok = oi === q.answer;
+
+  card.querySelectorAll(".option").forEach((b,i)=>{
+    b.classList.add("disabled");
+    if(i === q.answer) b.classList.add("correct");
+    if(i === oi && i !== q.answer) b.classList.add("wrong");
+  });
+
+  const fb = document.createElement("div");
+  fb.className = "feedback " + (ok ? "ok" : "no");
+  fb.innerHTML = (ok ? "✔ Chính xác! +0,25 điểm" : "✕ Chưa đúng.")
+    + `<span class="fb-answer">Đáp án đúng: ${LETTERS[q.answer]}. ${fmt(q.options[q.answer].text)}</span>`;
+  card.appendChild(fb);
+
+  const actions = document.createElement("div");
+  actions.className = "step-actions";
+  const btn = document.createElement("button");
+  btn.className = "btn-primary";
+  const isLast = idx === state.questions.length - 1;
+  btn.textContent = isLast ? "Xem kết quả →" : "Câu tiếp theo →";
+  btn.addEventListener("click", ()=>{
+    if(isLast){ finishQuiz(); }
+    else { state.current++; renderStep(); }
+  });
+  actions.appendChild(btn);
+  card.appendChild(actions);
+  setTimeout(()=> btn.scrollIntoView({behavior:"smooth", block:"center"}), 120);
+}
+
+/* ---------- chế độ làm toàn bộ ---------- */
+function renderFull(){
+  const body = $("quizBody");
+  body.innerHTML = "";
+  state.questions.forEach((q, i)=> body.appendChild(buildCard(q, i)));
+
+  $("quizFooter").innerHTML = `<button class="btn-primary" id="btnSubmit">Nộp bài &amp; Chấm điểm</button>`;
+  $("btnSubmit").addEventListener("click", ()=>{
+    const unanswered = state.answers.filter(a=>a===null).length;
+    if(unanswered > 0){
+      if(!confirm(`Bạn còn ${unanswered} câu chưa trả lời. Vẫn nộp bài?`)) return;
+    }
+    submitFull();
+  });
+  updateProgress();
+}
+
+function submitFull(){
+  if(!state || state.finished) return;
+  state.finished = true;
+  stopTimer();
+
+  $("quizBody").querySelectorAll(".q-card").forEach(card=>{
+    const idx = +card.dataset.idx;
+    const q = state.questions[idx];
+    card.querySelectorAll(".option").forEach((b, oi)=>{
+      b.classList.add("disabled");
+      if(oi === q.answer) b.classList.add("correct");
+      if(state.answers[idx] === oi && oi !== q.answer) b.classList.add("wrong");
+    });
+    card.classList.add(state.answers[idx] === q.answer ? "is-correct" : "is-wrong");
+  });
+  $("quizFooter").innerHTML = "";
+  setTimeout(showResult, 420);
+}
+
+/* ---------- hoàn thành ---------- */
+function finishQuiz(){
+  if(!state || state.finished) return;
+  state.finished = true;
+  stopTimer();
+  showResult();
+}
+
+function showResult(){
+  const total = state.questions.length;
+  let correct = 0;
+  state.questions.forEach((q,i)=>{ if(state.answers[i] === q.answer) correct++; });
+  const wrong = total - correct;
+  const score = correct * POINT;
+  const maxScore = total * POINT;
+  const acc = Math.round(correct / total * 100);
+  const elapsed = Date.now() - state.startTime;
+
+  $("resScore").textContent = num(score);
+  $("resScoreSub").textContent = "/ " + num(maxScore) + " điểm (0,25 đ/câu)";
+  $("resCorrect").textContent = correct;
+  $("resWrong").textContent = wrong;
+  $("resAcc").textContent = acc + "%";
+  $("resTime").textContent = fmtTime(elapsed);
+
+  let emoji = "💪", title = "Cố gắng thêm nhé!";
+  if(acc >= 90){ emoji = "🏆"; title = "Xuất sắc! Bạn làm quá tốt!"; }
+  else if(acc >= 75){ emoji = "🎉"; title = "Rất tốt! Tiếp tục phát huy nhé!"; }
+  else if(acc >= 50){ emoji = "👍"; title = "Khá ổn! Ôn thêm một chút nữa nhé!"; }
+  $("resEmoji").textContent = emoji;
+  $("resTitle").textContent = title;
+
+  showScreen("result");
+}
+
+/* ---------- tiến trình ---------- */
+function updateProgress(){
+  if(!state) return;
+  const total = state.questions.length;
+  let bar;
+  if(state.mode === "step"){
+    bar = (state.current + 1) / total * 100;
+    $("counter").textContent = `Câu ${state.current + 1}/${total}`;
+  } else {
+    const done = state.answers.filter(a=>a!==null).length;
+    bar = done / total * 100;
+    $("counter").textContent = `Đã làm ${done}/${total}`;
+  }
+  $("progressBar").style.width = bar + "%";
+}
+
+/* ---------- các nút điều khiển ---------- */
+$("btnExit").addEventListener("click", ()=>{
+  if(!state) { showScreen("mode"); return; }
+  if(!state.finished && !confirm("Thoát bây giờ? Tiến trình làm bài sẽ bị xoá.")) return;
+  stopTimer();
+  state = null;
+  showScreen("mode");
+});
+
+$("btnRetry").addEventListener("click", ()=>{
+  state = null;
+  showScreen("mode");
+});
+
+$("btnHome").addEventListener("click", ()=>{
+  state = null;
+  showScreen("mode");
+});
+
+$("btnReview").addEventListener("click", ()=>{
+  if(!state) { showScreen("mode"); return; }
+  showScreen("quiz");
+  if(state.mode === "full" && state.finished){
+    $("quizFooter").innerHTML = "";
+    updateProgress();
+    $("progressBar").style.width = "100%";
+    $("counter").textContent = `Đã làm ${state.questions.length}/${state.questions.length}`;
+  }
+});
+
+/* ---------- phím tắt đăng nhập ---------- */
+$("pwdInput").focus();
+</script>
+</body>
+</html>
